@@ -1,6 +1,6 @@
 venv
-__pycache__/
-mlruns/
 mlflow.db
+mlruns/
+__pycache__/
 model/
 .pytest_cache/
