@@ -1,6 +1,7 @@
 venv
 mlflow.db
 mlruns/
+token.txt
 __pycache__/
 model/
 .pytest_cache/
