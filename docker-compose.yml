@@ -1,0 +1,32 @@
+# Two services: the MLflow server and our API
+services:
+  # ----- Service 1: the MLflow server (tracking + Registry) -----
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.17.1
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts
+      --allowed-hosts mlflow:5000,localhost:5000
+    ports:
+      - "5000:5000"
+    # The volume keeps the data when the container is deleted
+    volumes:
+      - mlflow-data:/mlflow
+
+  # ----- Service 2: our API -----
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # The service name is the address on the Compose network
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      # Load the Registry champion instead of the model in the image
+      MODEL_URI: models:/churn-model@champion
+    depends_on:
+      - mlflow
+    restart: on-failure
+
+volumes:
+  mlflow-data:
