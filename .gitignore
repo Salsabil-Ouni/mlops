@@ -6,3 +6,4 @@ jenkins/pass.txt
 __pycache__/
 model/
 .pytest_cache/
+model.pkl
